@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:os="http://www.mulesoft.org/schema/mule/os" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:db="http://www.mulesoft.org/schema/mule/db" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="5a172304-d1ee-4cc1-b20e-2ce8c8d07bdc" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<os:object-store name="Object_store" doc:name="Object store" doc:id="a8881a23-4634-4c49-b906-d22b3da1c777" entryTtl="10" entryTtlUnit="MINUTES" expirationInterval="9" />
+	<!-- [STUDIO:"watermark-apiFlow"]<flow name="watermark-apiFlow" doc:id="7a6e725f-4f2c-4f94-a501-89784ee39143" >
+		<http:listener doc:name="Listener" doc:id="aee163a3-cf01-4b8d-8e35-c45ec853a79e" config-ref="HTTP_Listener_config" path="/store"/>
+		<foreach doc:name="For Each" doc:id="9c365667-1e16-47e1-ad5d-c1785ea0bc2f" >
+			<os:store doc:name="Store" doc:id="97bbae51-8295-4f4a-b1c2-bde16f9bb9db" key="#[payload.id&#93;"/>
+			<ee:transform doc:name="Transform Message" doc:id="c9593313-9f0f-413d-bbea-be1e6af4df45">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+			<logger level="INFO" doc:name="Logger" doc:id="6401ff6c-65cb-4a85-a516-a6e98242e6e9" message="#[payload&#93;" />
+			<logger level="INFO" doc:name="Logger" doc:id="b3b330ce-fce1-431c-b502-697bbd22be43" message="#[mule.home&#93;" />
+		</foreach>
+	</flow> [STUDIO] -->
+	<!-- [STUDIO:"watermark-apiFlow1"]<flow name="watermark-apiFlow1" doc:id="caf872b0-2546-4a44-aaf7-8ec1af4ffe5a" >
+		<http:listener doc:name="Listener" doc:id="a0ee1e45-772d-431c-93a4-93b5a37459d4" config-ref="HTTP_Listener_config" path="/retrieve" />
+		<os:retrieve doc:name="Retrieve" doc:id="acc1c138-9d1a-4587-a93c-5a3a6938aed8" key="#[payload.id&#93;">
+			<os:default-value ><![CDATA[#[payload&#93;&#93;&#93;></os:default-value>
+		</os:retrieve>
+		<ee:transform doc:name="Transform Message" doc:id="37cf4dfe-23c4-4797-875d-14949db3f9e5" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="82d9e549-fc7a-4811-9f0e-261c062af100" message="#[payload&#93;" />
+		<logger level="INFO" doc:name="Logger1" doc:id="9edd7843-24c5-46fb-9d9e-1cc6692ab167" message="#[mule.home&#93;" />
+	</flow> [STUDIO] -->
+	<!-- [STUDIO:"watermark-apiFlow2"]<flow name="watermark-apiFlow2" doc:id="c79eaa7f-997c-4a08-8817-ea52d480037b" >
+		<http:listener doc:name="Listener" doc:id="c2e685aa-0fcb-41bb-83c9-ded39fdfc82e" config-ref="HTTP_Listener_config" path="/water"/>
+		<os:retrieve doc:name="Retrieve" doc:id="81c655db-c9dc-438f-95eb-40b873626a24" key="maxRec">
+			<os:default-value ><![CDATA[0&#93;&#93;></os:default-value>
+		</os:retrieve>
+		<db:select doc:name="Select" doc:id="25cfd988-0934-4a3a-ac9c-ba6e2435bed6">
+			<db:sql ><![CDATA[SELE&#93;&#93;></db:sql>
+		</db:select>
+	</flow> [STUDIO] -->
+	<!-- [STUDIO:"watermark-apiFlow3"]<flow name="watermark-apiFlow3" doc:id="257a65cb-78ce-4367-b268-c7360db01406" >
+		<http:listener doc:name="Listener" doc:id="0a1eafd6-ba86-42f2-83cf-2049d5762094" config-ref="HTTP_Listener_config" path="/insert"/>
+		<db:insert doc:name="Insert" doc:id="3223f8c3-46ca-4b18-b871-5cea2f5d3d02">
+			<db:sql ><![CDATA[INSERT INTO dayanadb.prasad12(id, name, age, gender, city)
+VALUES
+(:id, :name, :age, :gender, :city)&#93;&#93;></db:sql>
+			<db:input-parameters ><![CDATA[#[payload&#93;&#93;&#93;></db:input-parameters>
+		</db:insert>
+		<ee:transform doc:name="Transform Message" doc:id="886dca43-6e85-4bec-bf06-4acb038b4d76" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="cc44b6cc-2051-42a0-a69d-a010b77e60d4" message="#[payload&#93;"/>
+	</flow> [STUDIO] -->
+	<!-- [STUDIO:"watermark-apiFlow4"]<flow name="watermark-apiFlow4" doc:id="6c4189f4-8f4a-412d-9196-34e02008ea77" >
+		<http:listener doc:name="Listener" doc:id="5a8afca3-3e51-4cc3-918a-799bf1847d0b" config-ref="HTTP_Listener_config" path="/update" />
+		<db:update doc:name="Update" doc:id="99d287cd-bc5f-4e03-963e-ed9ee020fdba">
+			<db:sql ><![CDATA[UPDATE dayanadb.prasad12
+SET name =:name
+Where id =:id&#93;&#93;></db:sql>
+			<db:input-parameters ><![CDATA[#[payload&#93;&#93;&#93;></db:input-parameters>
+		</db:update>
+		<ee:transform doc:name="Transform Message" doc:id="d3112e45-c608-4c24-af56-2b240baebd5f" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="7f278b4d-3784-46ae-8207-848a742a0cbb" message="#[payload&#93;" />
+	</flow> [STUDIO] -->
+	<!-- [STUDIO:"watermark-apiFlow5"]<flow name="watermark-apiFlow5" doc:id="ff57a60b-7e65-45b7-980c-61deb47d69d1" >
+		<http:listener doc:name="Listener" doc:id="50521ef7-b900-4444-a843-63d9e160396a" config-ref="HTTP_Listener_config" path="/select" />
+		<db:select doc:name="Select" doc:id="034288be-17fb-4c6f-82cc-8e8682140afa">
+			<db:sql ><![CDATA[SELECT * FROM dayanadb.prasad12
+where id=102&#93;&#93;></db:sql>
+			<db:input-parameters ><![CDATA[#[payload&#93;&#93;&#93;></db:input-parameters>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="97909a41-0319-44d0-ad38-3eace8ccdd53" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="463e70bf-8bb4-4bd0-b83f-f99d774456da" message="#[payload&#93;" />
+	</flow> [STUDIO] -->
+	<!-- [STUDIO:"watermark-apiFlow6"]<flow name="watermark-apiFlow6" doc:id="11fe0256-47c1-4a5d-ba50-8cc94062a4c8" >
+		<http:listener doc:name="Listener" doc:id="c9374a8a-65ee-4367-8753-f8864fe6531b" config-ref="HTTP_Listener_config" path="/delete" />
+		<db:delete doc:name="Delete" doc:id="d35fa118-1642-4758-a04a-1696713aaded">
+			<db:sql ><![CDATA[DELETE FROM dayanadb.prasad12 where id = 102&#93;&#93;></db:sql>
+			<db:input-parameters ><![CDATA[#[payload&#93;&#93;&#93;></db:input-parameters>
+		</db:delete>
+		<ee:transform doc:name="Transform Message" doc:id="3722fc60-721e-4f8d-9427-e45252c77027" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="7091cf67-1eb3-4dc9-abc5-7037282d0fb8" message="#[payload&#93;" />
+	</flow> [STUDIO] -->
+	<flow name="watermark-apiFlow7" doc:id="cce6dd67-e132-4553-8133-f2b96274f86d" >
+		<http:listener doc:name="Listener" doc:id="5431f5c8-916c-41ea-8004-cfd627d7eaba" config-ref="HTTP_Listener_config" path="/store"/>
+		<os:store doc:name="Store" doc:id="091c25b1-6d1c-46c2-8f02-5197223a2e36" objectStore="Object_store" key="#[payload.data]"/>
+		<ee:transform doc:name="Transform Message" doc:id="d95af9b1-99d9-4d61-a651-01b2eeea5f6d" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="3dd65ef5-ff1c-45f0-b5d2-6b7a11240390" message="#[payload]"/>
+	</flow>
+	<flow name="watermark-apiFlow" doc:id="3272d6f6-bd01-44cc-bb61-36b51296d308" >
+		<http:listener doc:name="Listener" doc:id="a416d4a8-b411-4ac0-a11c-f64e3423b723" config-ref="HTTP_Listener_config" path="/retrieve" />
+		<os:retrieve doc:name="Retrieve" doc:id="81bdf197-f000-4e88-99a8-439282e78a84" key="#[payload.id]" objectStore="Object_store">
+			<os:default-value ><![CDATA[#[payload]]]></os:default-value>
+		</os:retrieve>
+		<ee:transform doc:name="Transform Message" doc:id="51584151-1fd5-44d0-8f7a-e73ff03b10c7" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="15f85853-da16-44a1-bd68-40acb6870479" message="#[payload]" />
+	</flow>
+</mule>
